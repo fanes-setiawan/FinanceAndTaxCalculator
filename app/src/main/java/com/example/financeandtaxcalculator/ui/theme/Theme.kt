@@ -41,8 +41,6 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun FinanceAndTaxCalculatorTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    // We set it to false to enforce our Blue/White theme
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

@@ -237,7 +237,7 @@ fun RevenueShareScreen() {
 
 @Composable
 fun FinanceStatementScreen() {
-    // Default Data
+
     val uangMasuk = remember {
         listOf(
             FinanceIn(1, "2021-09-29", 350000),
@@ -296,12 +296,11 @@ fun FinanceStatementScreen() {
 
 fun formatNumber(input: String): String {
     if (input.isEmpty()) return ""
-    // Remove existing commas to handle re-formatting
+
     val cleanString = input.replace(",", "")
-    // Check if it's a valid number
+
     val number = cleanString.toDoubleOrNull() ?: return input
-    // Format with commas, enforcing US symbols (comma for thousands, dot for decimal)
-    // This prevents issues on devices with ID locale where dot is thousands separator
+
     val symbols = DecimalFormatSymbols(Locale.US)
     val formatter = DecimalFormat("#,###.##", symbols)
     return formatter.format(number)
